@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Na YesCred, você simula empréstimos com clareza e escolhe seu próximo passo no seu ritmo."
+    />
+    <meta name="theme-color" content="#123d35" />
+    <title>YesCred — Crédito para seguir em frente</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17352f;
+        --muted: #65756f;
+        --forest: #123d35;
+        --forest-deep: #0e332d;
+        --lime: #c5f36b;
+        --paper: #f7f8f3;
+        --white: #fff;
+        --line: #e7ebe4;
+        --radius: 22px;
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .shell {
+        width: min(1160px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: relative;
+        z-index: 2;
+        background: var(--forest);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 82px;
+        color: var(--white);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 23px;
+        font-weight: 750;
+        letter-spacing: -1.2px;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3px;
+        transform: rotate(-12deg);
+      }
+
+      .brand-mark span {
+        border-radius: 4px;
+        background: var(--lime);
+      }
+
+      .brand-mark span:nth-child(2),
+      .brand-mark span:nth-child(3) {
+        opacity: 0.62;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        color: rgb(255 255 255 / 78%);
+        font-size: 14px;
+        font-weight: 550;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--lime);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0 20px;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        transition:
+          transform 160ms ease,
+          background 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #8ccf4d;
+        outline-offset: 4px;
+      }
+
+      .button-light {
+        color: var(--forest);
+        background: var(--lime);
+      }
+
+      .button-light:hover {
+        background: #d3fa89;
+      }
+
+      .button-dark {
+        color: var(--white);
+        background: var(--forest);
+      }
+
+      .button-dark:hover {
+        background: #20574b;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        color: var(--white);
+        background:
+          radial-gradient(ellipse at 86% 20%, rgb(61 112 77 / 32%), transparent 31%),
+          var(--forest);
+      }
+
+      .hero::after {
+        position: absolute;
+        right: -210px;
+        bottom: -420px;
+        width: 720px;
+        height: 720px;
+        border: 1px solid rgb(255 255 255 / 7%);
+        border-radius: 50%;
+        content: "";
+        box-shadow:
+          0 0 0 70px rgb(255 255 255 / 2%),
+          0 0 0 140px rgb(255 255 255 / 2%);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        min-height: 620px;
+        grid-template-columns: 1.08fr 0.92fr;
+        align-items: center;
+        gap: 76px;
+        padding-block: 70px 82px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 24px;
+        color: var(--lime);
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentcolor;
+        box-shadow: 0 0 0 5px rgb(197 243 107 / 12%);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .hero h1 {
+        max-width: 610px;
+        margin-bottom: 22px;
+        font-size: clamp(46px, 5.2vw, 68px);
+        font-weight: 600;
+        letter-spacing: -4px;
+        line-height: 1.04;
+      }
+
+      .hero h1 span {
+        color: var(--lime);
+      }
+
+      .hero-copy {
+        max-width: 460px;
+        margin-bottom: 30px;
+        color: rgb(255 255 255 / 75%);
+        font-size: 17px;
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .quiet-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: rgb(255 255 255 / 83%);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .quiet-link span {
+        color: var(--lime);
+        font-size: 18px;
+      }
+
+      .trust-note {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 24px 0 0;
+        color: rgb(255 255 255 / 56%);
+        font-size: 12px;
+      }
+
+      .trust-note svg {
+        flex: 0 0 auto;
+        color: var(--lime);
+      }
+
+      .simulator {
+        position: relative;
+        padding: 30px;
+        border: 1px solid rgb(255 255 255 / 66%);
+        border-radius: var(--radius);
+        color: var(--ink);
+        background: var(--white);
+        box-shadow: 0 28px 80px rgb(5 29 24 / 25%);
+      }
+
+      .simulator::before {
+        position: absolute;
+        top: -11px;
+        right: 27px;
+        width: 70px;
+        height: 22px;
+        border-radius: 8px 8px 0 0;
+        background: var(--lime);
+        content: "";
+        transform: rotate(3deg);
+        z-index: -1;
+      }
+
+      .simulator-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 27px;
+      }
+
+      .simulator h2 {
+        margin-bottom: 6px;
+        font-size: 20px;
+        letter-spacing: -0.5px;
+      }
+
+      .simulator-top p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .sparkle {
+        display: grid;
+        width: 39px;
+        height: 39px;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 13px;
+        color: var(--forest);
+        background: #eff8df;
+        font-size: 21px;
+      }
+
+      .range-group + .range-group {
+        margin-top: 23px;
+      }
+
+      .range-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 11px;
+        color: #64736e;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .range-value {
+        color: var(--ink);
+        font-size: 17px;
+        font-weight: 750;
+        letter-spacing: -0.3px;
+      }
+
+      input[type="range"] {
+        display: block;
+        width: 100%;
+        height: 6px;
+        margin: 0;
+        border-radius: 99px;
+        appearance: none;
+        background: #e8eee6;
+        cursor: pointer;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        width: 19px;
+        height: 19px;
+        border: 4px solid var(--white);
+        border-radius: 50%;
+        appearance: none;
+        background: var(--forest);
+        box-shadow: 0 0 0 1px var(--forest), 0 2px 6px rgb(23 53 47 / 18%);
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 12px;
+        height: 12px;
+        border: 4px solid var(--white);
+        border-radius: 50%;
+        background: var(--forest);
+        box-shadow: 0 0 0 1px var(--forest), 0 2px 6px rgb(23 53 47 / 18%);
+      }
+
+      .range-ends {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        color: #89958f;
+        font-size: 10px;
+      }
+
+      .estimate {
+        margin-top: 27px;
+        padding: 20px;
+        border-radius: 15px;
+        background: #f3f7ef;
+      }
+
+      .estimate-label {
+        display: block;
+        margin-bottom: 6px;
+        color: #607068;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .estimate-total {
+        display: flex;
+        align-items: baseline;
+        gap: 7px;
+        margin-bottom: 17px;
+      }
+
+      .estimate-total strong {
+        font-size: 33px;
+        letter-spacing: -1.5px;
+      }
+
+      .estimate-total span {
+        color: #65756f;
+        font-size: 13px;
+      }
+
+      .estimate-divider {
+        height: 1px;
+        margin-bottom: 13px;
+        background: #e1e9db;
+      }
+
+      .estimate-detail {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        color: #65756f;
+        font-size: 12px;
+      }
+
+      .estimate-detail strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      .simulator .button {
+        width: 100%;
+        margin-top: 16px;
+      }
+
+      .disclaimer {
+        margin: 12px 0 0;
+        color: #87918c;
+        font-size: 10px;
+        line-height: 1.55;
+        text-align: center;
+      }
+
+      .proof-strip {
+        border-bottom: 1px solid var(--line);
+        background: var(--white);
+      }
+
+      .proof-grid {
+        display: grid;
+        min-height: 94px;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+      }
+
+      .proof-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        color: #62726c;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .proof-icon {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 11px;
+        color: var(--forest);
+        background: #eff5e8;
+      }
+
+      .proof-icon svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .section {
+        padding-block: 100px;
+      }
+
+      .section-heading {
+        max-width: 620px;
+        margin: 0 auto 46px;
+        text-align: center;
+      }
+
+      .section-kicker {
+        margin-bottom: 13px;
+        color: #5b8250;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 13px;
+        font-size: clamp(32px, 4vw, 43px);
+        font-weight: 600;
+        letter-spacing: -2px;
+        line-height: 1.13;
+      }
+
+      .section-heading > p:last-child {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .benefit-card {
+        min-height: 218px;
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--white);
+      }
+
+      .benefit-icon {
+        display: grid;
+        width: 43px;
+        height: 43px;
+        margin-bottom: 26px;
+        place-items: center;
+        border-radius: 14px;
+        color: var(--forest);
+        background: #eff5e8;
+      }
+
+      .benefit-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .benefit-card h3 {
+        margin-bottom: 8px;
+        font-size: 17px;
+        letter-spacing: -0.4px;
+      }
+
+      .benefit-card p {
+        max-width: 290px;
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .steps-section {
+        padding-block: 82px;
+        background: #edf2e8;
+      }
+
+      .steps-layout {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        align-items: center;
+        gap: 90px;
+      }
+
+      .steps-intro .section-kicker {
+        text-align: left;
+      }
+
+      .steps-intro h2 {
+        margin-bottom: 14px;
+        font-size: clamp(32px, 4vw, 42px);
+        font-weight: 600;
+        letter-spacing: -2px;
+        line-height: 1.13;
+      }
+
+      .steps-intro > p:not(.section-kicker) {
+        max-width: 370px;
+        margin-bottom: 25px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .steps-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .steps-list li {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 16px;
+        padding-block: 18px;
+        border-bottom: 1px solid #dce5d8;
+      }
+
+      .steps-list li:first-child {
+        border-top: 1px solid #dce5d8;
+      }
+
+      .step-number {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid #d4dfce;
+        border-radius: 50%;
+        color: var(--forest);
+        background: rgb(255 255 255 / 72%);
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .steps-list h3 {
+        margin: 1px 0 5px;
+        font-size: 15px;
+      }
+
+      .steps-list p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .faq-section {
+        padding-block: 92px 100px;
+      }
+
+      .faq-wrap {
+        max-width: 760px;
+        margin-inline: auto;
+      }
+
+      .faq-wrap .section-heading {
+        margin-bottom: 32px;
+      }
+
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .faq-item:first-of-type {
+        border-top: 1px solid var(--line);
+      }
+
+      .faq-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-block: 20px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 650;
+        list-style: none;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::after {
+        color: #668250;
+        content: "+";
+        font-size: 23px;
+        font-weight: 400;
+      }
+
+      .faq-item[open] summary::after {
+        content: "−";
+      }
+
+      .faq-answer {
+        max-width: 680px;
+        padding: 0 35px 20px 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .faq-answer p {
+        margin-bottom: 0;
+      }
+
+      .final-cta {
+        padding-block: 64px;
+        color: var(--white);
+        background: var(--forest);
+      }
+
+      .final-cta-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+      }
+
+      .final-cta h2 {
+        margin-bottom: 8px;
+        font-size: clamp(28px, 4vw, 38px);
+        font-weight: 600;
+        letter-spacing: -1.7px;
+      }
+
+      .final-cta p {
+        margin-bottom: 0;
+        color: rgb(255 255 255 / 69%);
+        font-size: 14px;
+      }
+
+      .site-footer {
+        padding-block: 26px;
+        color: #7c8882;
+        background: var(--forest-deep);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer-inner .brand {
+        color: var(--white);
+        font-size: 18px;
+      }
+
+      .footer-inner .brand-mark {
+        width: 23px;
+        height: 23px;
+      }
+
+      .footer-inner p {
+        margin-bottom: 0;
+        font-size: 11px;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr 0.9fr;
+          gap: 38px;
+        }
+
+        .hero h1 {
+          font-size: clamp(44px, 6vw, 58px);
+          letter-spacing: -3px;
+        }
+
+        .simulator {
+          padding: 24px;
+        }
+
+        .steps-layout {
+          gap: 50px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .shell {
+          width: min(100% - 36px, 520px);
+        }
+
+        .nav {
+          min-height: 70px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .nav .button {
+          min-height: 42px;
+          padding-inline: 15px;
+          font-size: 12px;
+        }
+
+        .brand {
+          font-size: 21px;
+        }
+
+        .hero-grid {
+          min-height: auto;
+          grid-template-columns: 1fr;
+          gap: 43px;
+          padding-block: 62px 58px;
+        }
+
+        .hero h1 {
+          max-width: 520px;
+          font-size: clamp(46px, 11vw, 62px);
+          letter-spacing: -3.4px;
+        }
+
+        .hero-copy {
+          font-size: 15px;
+        }
+
+        .simulator {
+          max-width: 490px;
+          margin-inline: auto;
+        }
+
+        .proof-grid {
+          min-height: 0;
+          grid-template-columns: 1fr;
+          justify-items: start;
+          gap: 14px;
+          padding-block: 22px;
+        }
+
+        .proof-item {
+          justify-content: flex-start;
+          font-size: 12px;
+        }
+
+        .proof-icon {
+          width: 30px;
+          height: 30px;
+        }
+
+        .section {
+          padding-block: 72px;
+        }
+
+        .section-heading {
+          margin-bottom: 32px;
+        }
+
+        .benefit-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .benefit-card {
+          min-height: auto;
+          padding: 21px;
+        }
+
+        .benefit-icon {
+          margin-bottom: 17px;
+        }
+
+        .steps-section {
+          padding-block: 67px;
+        }
+
+        .steps-layout {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .faq-section {
+          padding-block: 70px;
+        }
+
+        .final-cta {
+          padding-block: 48px;
+        }
+
+        .final-cta-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 13px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav shell" aria-label="Navegação principal">
+        <a class="brand" href="#" aria-label="YesCred — início">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          YesCred
+        </a>
+        <div class="nav-links">
+          <a href="#vantagens">Vantagens</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#duvidas">Dúvidas</a>
+        </div>
+        <a class="button button-light" href="#simulador">Simular empréstimo <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid shell">
+          <div class="hero-content">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Crédito no seu ritmo</p>
+            <h1 id="hero-title">Seu próximo passo começa com <span>um sim.</span></h1>
+            <p class="hero-copy">
+              Um empréstimo pensado para os seus planos. Simule com clareza, escolha com calma e siga em frente.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-light" href="#simulador">Fazer minha simulação <span aria-hidden="true">→</span></a>
+              <a class="quiet-link" href="#como-funciona">Entenda como funciona <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="trust-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3 19 6v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Simule sem compromisso e avalie com tranquilidade.
+            </p>
+          </div>
+
+          <section class="simulator" id="simulador" aria-labelledby="simulator-title">
+            <div class="simulator-top">
+              <div>
+                <h2 id="simulator-title">Faça sua simulação</h2>
+                <p>Ajuste os valores para o seu momento.</p>
+              </div>
+              <span class="sparkle" aria-hidden="true">✳</span>
+            </div>
+
+            <div class="range-group">
+              <label class="range-label" for="loan-amount">
+                <span>Quanto você precisa?</span>
+                <output class="range-value" id="amount-value" for="loan-amount">R$ 12.000</output>
+              </label>
+              <input id="loan-amount" type="range" min="1000" max="50000" step="500" value="12000" />
+              <div class="range-ends" aria-hidden="true"><span>R$ 1.000</span><span>R$ 50.000</span></div>
+            </div>
+
+            <div class="range-group">
+              <label class="range-label" for="loan-term">
+                <span>Em quantas parcelas?</span>
+                <output class="range-value" id="term-value" for="loan-term">24 meses</output>
+              </label>
+              <input id="loan-term" type="range" min="6" max="48" step="1" value="24" />
+              <div class="range-ends" aria-hidden="true"><span>6 meses</span><span>48 meses</span></div>
+            </div>
+
+            <div class="estimate" aria-live="polite" aria-atomic="true">
+              <span class="estimate-label">Parcela mensal estimada</span>
+              <div class="estimate-total">
+                <strong id="monthly-payment">R$ 0</strong>
+                <span id="installment-count">em 24x</span>
+              </div>
+              <div class="estimate-divider"></div>
+              <div class="estimate-detail">
+                <span>Valor solicitado</span>
+                <strong id="requested-amount">R$ 12.000</strong>
+              </div>
+            </div>
+            <a class="button button-dark" href="#como-funciona">Ver como funciona <span aria-hidden="true">→</span></a>
+            <p class="disclaimer">
+              Simulação ilustrativa com taxa estimada de 2,19% ao mês. Valores e aprovação dependem de análise; consulte as condições e o CET antes de contratar.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <section class="proof-strip" aria-label="Compromissos YesCred">
+        <div class="proof-grid shell">
+          <div class="proof-item">
+            <span class="proof-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Suas informações protegidas
+          </div>
+          <div class="proof-item">
+            <span class="proof-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 19a2 2 0 0 1 2-2h14M8 7h8M8 10.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            Condições para você comparar
+          </div>
+          <div class="proof-item">
+            <span class="proof-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 8v4l2.5 1.5M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Você decide sem pressa
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="vantagens" aria-labelledby="benefits-title">
+        <div class="shell">
+          <div class="section-heading">
+            <p class="section-kicker">Mais clareza, mais confiança</p>
+            <h2 id="benefits-title">Crédito que acompanha os seus planos.</h2>
+            <p>Uma experiência simples para você entender as possibilidades e escolher o que faz sentido para sua vida.</p>
+          </div>
+          <div class="benefit-grid">
+            <article class="benefit-card">
+              <span class="benefit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 19a2 2 0 0 1 2-2h14M8 7h8M8 10.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Informação sem complicação</h3>
+              <p>Veja uma estimativa de parcelas antes de decidir. Transparência para comparar e planejar.</p>
+            </article>
+            <article class="benefit-card">
+              <span class="benefit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18m5-13.5c0-1.7-2.2-3-5-3s-5 1.3-5 3 2.2 3 5 3 5 1.3 5 3-2.2 3-5 3-5-1.3-5-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Escolhas no seu ritmo</h3>
+              <p>A simulação ajuda você a visualizar diferentes valores e prazos com calma.</p>
+            </article>
+            <article class="benefit-card">
+              <span class="benefit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              <h3>Seus dados, com cuidado</h3>
+              <p>Privacidade e segurança devem fazer parte de cada etapa da sua jornada financeira.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps-section" id="como-funciona" aria-labelledby="steps-title">
+        <div class="steps-layout shell">
+          <div class="steps-intro">
+            <p class="section-kicker">Simples assim</p>
+            <h2 id="steps-title">Um caminho claro, do começo ao próximo passo.</h2>
+            <p>Entenda as etapas e tenha espaço para avaliar antes de assumir qualquer compromisso.</p>
+            <a class="button button-dark" href="#simulador">Começar pela simulação <span aria-hidden="true">→</span></a>
+          </div>
+          <ol class="steps-list">
+            <li>
+              <span class="step-number">01</span>
+              <div><h3>Escolha valor e prazo</h3><p>Use a simulação para visualizar uma estimativa que combine com seus planos.</p></div>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <div><h3>Conheça as condições</h3><p>Se optar por continuar, confira as informações da proposta e os custos envolvidos.</p></div>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <div><h3>Decida com tranquilidade</h3><p>Leia tudo com atenção. Só avance se a opção fizer sentido para você.</p></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="faq-section" id="duvidas" aria-labelledby="faq-title">
+        <div class="faq-wrap shell">
+          <div class="section-heading">
+            <p class="section-kicker">Pode perguntar</p>
+            <h2 id="faq-title">Dúvidas frequentes</h2>
+            <p>Informação clara também faz parte de uma boa escolha.</p>
+          </div>
+          <details class="faq-item">
+            <summary>A simulação me obriga a contratar?</summary>
+            <div class="faq-answer"><p>Não. A simulação é apenas uma estimativa para ajudar no seu planejamento. Você decide se quer seguir para conhecer uma proposta.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>O valor da parcela pode mudar?</summary>
+            <div class="faq-answer"><p>Sim. O resultado exibido é ilustrativo. Uma eventual proposta depende de análise e pode ter condições diferentes; confira o custo efetivo total (CET) e todos os termos antes de contratar.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Como escolher um prazo adequado?</summary>
+            <div class="faq-answer"><p>Compare o valor das parcelas com seu orçamento mensal e considere o custo total do empréstimo. Escolha um compromisso que caiba no seu planejamento.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="cta-title">
+        <div class="final-cta-inner shell">
+          <div>
+            <h2 id="cta-title">Seus planos merecem um próximo passo.</h2>
+            <p>Comece com uma simulação e siga no seu tempo.</p>
+          </div>
+          <a class="button button-light" href="#simulador">Simular empréstimo <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner shell">
+        <a class="brand" href="#" aria-label="YesCred — início">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          YesCred
+        </a>
+        <p>© <span id="current-year"></span> YesCred. Simulação ilustrativa; consulte as condições antes de contratar.</p>
+      </div>
+    </footer>
+
+    <script>
+      const amountInput = document.querySelector("#loan-amount");
+      const termInput = document.querySelector("#loan-term");
+      const amountValue = document.querySelector("#amount-value");
+      const termValue = document.querySelector("#term-value");
+      const monthlyPayment = document.querySelector("#monthly-payment");
+      const requestedAmount = document.querySelector("#requested-amount");
+      const installmentCount = document.querySelector("#installment-count");
+      const currency = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        maximumFractionDigits: 0,
+      });
+      const monthlyCurrency = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        minimumFractionDigits: 2,
+      });
+
+      function updateSimulation() {
+        const principal = Number(amountInput.value);
+        const months = Number(termInput.value);
+        const monthlyRate = 0.0219;
+        const payment =
+          (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+
+        amountValue.textContent = currency.format(principal);
+        requestedAmount.textContent = currency.format(principal);
+        termValue.textContent = `${months} ${months === 1 ? "mês" : "meses"}`;
+        installmentCount.textContent = `em ${months}x`;
+        monthlyPayment.textContent = monthlyCurrency.format(payment);
+      }
+
+      amountInput.addEventListener("input", updateSimulation);
+      termInput.addEventListener("input", updateSimulation);
+      document.querySelector("#current-year").textContent = new Date().getFullYear();
+      updateSimulation();
+    </script>
+  </body>
+</html>
