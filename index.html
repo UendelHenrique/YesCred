@@ -8,6 +8,7 @@
       content="Na YesCred, você simula empréstimos com clareza e escolhe seu próximo passo no seu ritmo."
     />
     <meta name="theme-color" content="#123d35" />
+    <meta name="contact-api-url" content="" />
     <title>YesCred — Crédito para seguir em frente</title>
     <style>
       :root {
@@ -716,6 +717,114 @@
         margin-bottom: 0;
       }
 
+      .contact-section {
+        padding-block: 82px;
+        background: #edf2e8;
+      }
+
+      .contact-card {
+        display: grid;
+        max-width: 920px;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 48px;
+        padding: 38px;
+        border: 1px solid #e0e8dc;
+        border-radius: var(--radius);
+        background: var(--white);
+      }
+
+      .contact-intro .section-kicker {
+        text-align: left;
+      }
+
+      .contact-intro h2 {
+        margin-bottom: 13px;
+        font-size: clamp(29px, 4vw, 38px);
+        font-weight: 600;
+        letter-spacing: -1.7px;
+        line-height: 1.15;
+      }
+
+      .contact-intro p:last-child {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .contact-form {
+        display: grid;
+        gap: 14px;
+      }
+
+      .contact-field {
+        display: grid;
+        gap: 7px;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      .contact-field input {
+        width: 100%;
+        min-height: 46px;
+        padding: 0 13px;
+        border: 1px solid #dfe6dc;
+        border-radius: 10px;
+        color: var(--ink);
+        background: #fcfdfb;
+        font-size: 14px;
+      }
+
+      .contact-field input::placeholder {
+        color: #a0aaa4;
+      }
+
+      .contact-consent {
+        display: grid;
+        grid-template-columns: 17px 1fr;
+        align-items: start;
+        gap: 9px;
+        margin-block: 2px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 450;
+        line-height: 1.55;
+      }
+
+      .contact-consent input {
+        width: 16px;
+        height: 16px;
+        margin: 1px 0 0;
+        accent-color: var(--forest);
+      }
+
+      .contact-form .button {
+        width: 100%;
+      }
+
+      .contact-form .button:disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+        transform: none;
+      }
+
+      .contact-status {
+        min-height: 18px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .contact-honeypot {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
       .final-cta {
         padding-block: 64px;
         color: var(--white);
@@ -888,6 +997,16 @@
           padding-block: 70px;
         }
 
+        .contact-section {
+          padding-block: 62px;
+        }
+
+        .contact-card {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding: 24px;
+        }
+
         .final-cta {
           padding-block: 48px;
         }
@@ -927,6 +1046,7 @@
           <a href="#vantagens">Vantagens</a>
           <a href="#como-funciona">Como funciona</a>
           <a href="#duvidas">Dúvidas</a>
+          <a href="#contato">Fale com a gente</a>
         </div>
         <a class="button button-light" href="#simulador">Simular empréstimo <span aria-hidden="true">↗</span></a>
       </nav>
@@ -1108,13 +1228,47 @@
         </div>
       </section>
 
+      <section class="contact-section" id="contato" aria-labelledby="contact-title">
+        <div class="contact-card shell">
+          <div class="contact-intro">
+            <p class="section-kicker">Vamos conversar</p>
+            <h2 id="contact-title">A gente entra em contato com você.</h2>
+            <p>Deixe seu nome e telefone para receber um retorno pelo Telegram. Não pedimos seu CPF neste primeiro contato.</p>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <label class="contact-field" for="contact-name">
+              Nome completo
+              <input id="contact-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required />
+            </label>
+            <label class="contact-field" for="contact-phone">
+              Telefone com DDD
+              <input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 99999-9999" required />
+            </label>
+            <label class="contact-honeypot" aria-hidden="true">
+              Site
+              <input name="website" type="text" tabindex="-1" autocomplete="off" />
+            </label>
+            <label class="contact-consent">
+              <input name="consent" type="checkbox" required />
+              <span>Autorizo o uso do meu nome e telefone para responder a esta solicitação pelo Telegram.</span>
+            </label>
+            <button class="button button-dark" id="contact-submit" type="submit" disabled>
+              Solicitar contato pelo Telegram <span aria-hidden="true">→</span>
+            </button>
+            <p class="contact-status" id="contact-status" role="status" aria-live="polite">
+              O canal seguro de contato está sendo configurado. Nenhum dado será enviado ainda.
+            </p>
+          </form>
+        </div>
+      </section>
+
       <section class="final-cta" aria-labelledby="cta-title">
         <div class="final-cta-inner shell">
           <div>
             <h2 id="cta-title">Seus planos merecem um próximo passo.</h2>
-            <p>Comece com uma simulação e siga no seu tempo.</p>
+            <p>Comece com uma simulação ou peça para a gente entrar em contato.</p>
           </div>
-          <a class="button button-light" href="#simulador">Simular empréstimo <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href="#contato">Solicitar contato <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
@@ -1152,6 +1306,15 @@
         style: "percent",
         maximumFractionDigits: 2,
       });
+      const contactForm = document.querySelector("#contact-form");
+      const contactSubmit = document.querySelector("#contact-submit");
+      const contactStatus = document.querySelector("#contact-status");
+      const contactApiUrl = document.querySelector('meta[name="contact-api-url"]').content.trim();
+
+      if (contactApiUrl.startsWith("https://")) {
+        contactSubmit.disabled = false;
+        contactStatus.textContent = "Seus dados serão enviados somente após você autorizar o contato.";
+      }
 
       function updateSimulation() {
         const principal = Number(amountInput.value);
@@ -1171,6 +1334,42 @@
 
       amountInput.addEventListener("input", updateSimulation);
       termInput.addEventListener("input", updateSimulation);
+      contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!contactApiUrl.startsWith("https://")) {
+          contactStatus.textContent = "O canal seguro ainda não está configurado. Nenhum dado foi enviado.";
+          return;
+        }
+
+        const formData = new FormData(contactForm);
+        contactSubmit.disabled = true;
+        contactStatus.textContent = "Enviando sua solicitação...";
+
+        try {
+          const response = await fetch(contactApiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: formData.get("name"),
+              phone: formData.get("phone"),
+              consent: formData.get("consent") === "on",
+              website: formData.get("website"),
+            }),
+          });
+          const result = await response.json();
+
+          if (!response.ok) {
+            throw new Error(result.message || "Não foi possível enviar sua solicitação.");
+          }
+
+          contactForm.reset();
+          contactStatus.textContent = "Solicitação enviada. A equipe YesCred entrará em contato pelo Telegram.";
+        } catch {
+          contactStatus.textContent = "Não foi possível enviar agora. Tente novamente mais tarde.";
+        } finally {
+          contactSubmit.disabled = false;
+        }
+      });
       document.querySelector("#current-year").textContent = new Date().getFullYear();
       updateSimulation();
     </script>
