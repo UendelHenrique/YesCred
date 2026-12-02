@@ -1174,9 +1174,9 @@
               <label class="range-label" for="loan-amount"><span>Quanto você precisa?</span></label>
               <div class="amount-control">
                 <span aria-hidden="true">R$</span>
-                <input id="loan-amount" type="number" min="1000" max="50000" step="1" value="12000" inputmode="numeric" aria-describedby="amount-help amount-error" />
+                <input id="loan-amount" type="number" min="100" max="50000" step="1" value="12000" inputmode="numeric" aria-describedby="amount-help amount-error" />
               </div>
-              <div class="range-ends" id="amount-help">Digite um valor inteiro entre R$ 1.000 e R$ 50.000.</div>
+              <div class="range-ends" id="amount-help">Digite um valor inteiro entre R$ 100 e R$ 50.000.</div>
               <p class="amount-error" id="amount-error" role="status" aria-live="polite"></p>
             </div>
 
@@ -1423,9 +1423,9 @@
         const rawPrincipal = amountInput.value.trim();
         const principal = Number(rawPrincipal);
         const months = Number(termInput.value);
-        if (!/^\d+$/.test(rawPrincipal) || principal < 1000 || principal > 50000) {
+        if (!/^\d+$/.test(rawPrincipal) || principal < 100 || principal > 50000) {
           amountInput.setAttribute("aria-invalid", "true");
-          amountError.textContent = "Informe um valor inteiro entre R$ 1.000 e R$ 50.000.";
+          amountError.textContent = "Informe um valor inteiro entre R$ 100 e R$ 50.000.";
           requestedAmount.textContent = "—";
           monthlyPayment.textContent = "—";
           interestRate.textContent = "—";
