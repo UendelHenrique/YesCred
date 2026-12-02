@@ -449,6 +449,10 @@
         font-weight: 700;
       }
 
+      .estimate-detail + .estimate-detail {
+        margin-top: 9px;
+      }
+
       .simulator .button {
         width: 100%;
         margin-top: 16px;
@@ -988,10 +992,14 @@
                 <span>Valor solicitado</span>
                 <strong id="requested-amount">R$ 12.000</strong>
               </div>
+              <div class="estimate-detail">
+                <span>Juros estimados ao mês</span>
+                <strong id="interest-rate">2,19%</strong>
+              </div>
             </div>
             <a class="button button-dark" href="#como-funciona">Ver como funciona <span aria-hidden="true">→</span></a>
             <p class="disclaimer">
-              Simulação ilustrativa com taxa estimada de 2,19% ao mês. Valores e aprovação dependem de análise; consulte as condições e o CET antes de contratar.
+              Taxas ilustrativas ao mês: 30% até R$ 5.000; 2,19% acima de R$ 5.000 até R$ 10.000; 5% acima de R$ 10.000. Valores e aprovação dependem de análise; consulte as condições e o CET antes de contratar.
             </p>
           </section>
         </div>
@@ -1128,6 +1136,7 @@
       const termValue = document.querySelector("#term-value");
       const monthlyPayment = document.querySelector("#monthly-payment");
       const requestedAmount = document.querySelector("#requested-amount");
+      const interestRate = document.querySelector("#interest-rate");
       const installmentCount = document.querySelector("#installment-count");
       const currency = new Intl.NumberFormat("pt-BR", {
         style: "currency",
@@ -1139,16 +1148,22 @@
         currency: "BRL",
         minimumFractionDigits: 2,
       });
+      const percent = new Intl.NumberFormat("pt-BR", {
+        style: "percent",
+        maximumFractionDigits: 2,
+      });
 
       function updateSimulation() {
         const principal = Number(amountInput.value);
         const months = Number(termInput.value);
-        const monthlyRate = 0.0219;
+        const monthlyRate =
+          principal <= 5000 ? 0.3 : principal <= 10000 ? 0.0219 : 0.05;
         const payment =
           (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
 
         amountValue.textContent = currency.format(principal);
         requestedAmount.textContent = currency.format(principal);
+        interestRate.textContent = percent.format(monthlyRate);
         termValue.textContent = `${months} ${months === 1 ? "mês" : "meses"}`;
         installmentCount.textContent = `em ${months}x`;
         monthlyPayment.textContent = monthlyCurrency.format(payment);
