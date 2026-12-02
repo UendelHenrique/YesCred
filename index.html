@@ -372,6 +372,58 @@
         cursor: pointer;
       }
 
+      .amount-control {
+        display: flex;
+        min-height: 53px;
+        align-items: center;
+        gap: 11px;
+        padding-inline: 15px;
+        border: 1px solid #dfe6dc;
+        border-radius: 12px;
+        color: var(--muted);
+        background: #fcfdfb;
+      }
+
+      .amount-control:focus-within {
+        border-color: #668250;
+        box-shadow: 0 0 0 3px rgb(102 130 80 / 14%);
+      }
+
+      .amount-control span {
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .amount-control input {
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        outline: 0;
+        color: var(--ink);
+        background: transparent;
+        font-size: 22px;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+      }
+
+      .amount-control input::-webkit-inner-spin-button,
+      .amount-control input::-webkit-outer-spin-button {
+        margin: 0;
+        appearance: none;
+      }
+
+      .amount-control input {
+        -moz-appearance: textfield;
+      }
+
+      .amount-error {
+        min-height: 14px;
+        margin: 7px 0 0;
+        color: #a53d33;
+        font-size: 11px;
+      }
+
       input[type="range"]::-webkit-slider-thumb {
         width: 19px;
         height: 19px;
@@ -1119,12 +1171,13 @@
             </div>
 
             <div class="range-group">
-              <label class="range-label" for="loan-amount">
-                <span>Quanto você precisa?</span>
-                <output class="range-value" id="amount-value" for="loan-amount">R$ 12.000</output>
-              </label>
-              <input id="loan-amount" type="range" min="1000" max="50000" step="500" value="12000" />
-              <div class="range-ends" aria-hidden="true"><span>R$ 1.000</span><span>R$ 50.000</span></div>
+              <label class="range-label" for="loan-amount"><span>Quanto você precisa?</span></label>
+              <div class="amount-control">
+                <span aria-hidden="true">R$</span>
+                <input id="loan-amount" type="number" min="1000" max="50000" step="1" value="12000" inputmode="numeric" aria-describedby="amount-help amount-error" />
+              </div>
+              <div class="range-ends" id="amount-help">Digite um valor inteiro entre R$ 1.000 e R$ 50.000.</div>
+              <p class="amount-error" id="amount-error" role="status" aria-live="polite"></p>
             </div>
 
             <div class="range-group">
@@ -1335,7 +1388,7 @@
     <script>
       const amountInput = document.querySelector("#loan-amount");
       const termInput = document.querySelector("#loan-term");
-      const amountValue = document.querySelector("#amount-value");
+      const amountError = document.querySelector("#amount-error");
       const termValue = document.querySelector("#term-value");
       const monthlyPayment = document.querySelector("#monthly-payment");
       const requestedAmount = document.querySelector("#requested-amount");
@@ -1367,13 +1420,25 @@
       }
 
       function updateSimulation() {
-        const principal = Number(amountInput.value);
+        const rawPrincipal = amountInput.value.trim();
+        const principal = Number(rawPrincipal);
         const months = Number(termInput.value);
+        if (!/^\d+$/.test(rawPrincipal) || principal < 1000 || principal > 50000) {
+          amountInput.setAttribute("aria-invalid", "true");
+          amountError.textContent = "Informe um valor inteiro entre R$ 1.000 e R$ 50.000.";
+          requestedAmount.textContent = "—";
+          monthlyPayment.textContent = "—";
+          interestRate.textContent = "—";
+          totalInterest.textContent = "—";
+          return;
+        }
+
+        amountInput.removeAttribute("aria-invalid");
+        amountError.textContent = "";
         const monthlyRate =
           principal <= 5000 ? 0.3 : principal <= 10000 ? 0.0219 : 0.05;
         const monthlyInterest = principal * monthlyRate;
 
-        amountValue.textContent = currency.format(principal);
         requestedAmount.textContent = currency.format(principal);
         interestRate.textContent = percent.format(monthlyRate);
         totalInterest.textContent = monthlyCurrency.format(monthlyInterest * months);

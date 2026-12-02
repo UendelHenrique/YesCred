@@ -6,6 +6,8 @@ Cloudflare Worker para encaminhar somente nome e telefone ao Telegram. O CPF nã
 
 O simulador calcula parcelas somente de juros sobre o valor original; o principal
 não é amortizado no valor exibido e deve ser tratado separadamente na contratação.
+O valor solicitado é digitado em campo numérico (de R$ 1.000 a R$ 50.000), e a
+estimativa é recalculada automaticamente conforme o valor muda.
 
 ## Configurar o canal de contato
 
