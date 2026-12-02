@@ -4,6 +4,9 @@ Landing page estática publicada no GitHub Pages. O formulário de contato usa u
 Cloudflare Worker para encaminhar somente nome e telefone ao Telegram. O CPF não
 é solicitado nem armazenado.
 
+O simulador calcula parcelas somente de juros sobre o valor original; o principal
+não é amortizado no valor exibido e deve ser tratado separadamente na contratação.
+
 ## Configurar o canal de contato
 
 O formulário fica desativado enquanto o endpoint do Worker não estiver configurado;

@@ -1137,7 +1137,7 @@
             </div>
 
             <div class="estimate" aria-live="polite" aria-atomic="true">
-              <span class="estimate-label">Parcela mensal estimada</span>
+              <span class="estimate-label">Parcela mensal estimada (somente juros)</span>
               <div class="estimate-total">
                 <strong id="monthly-payment">R$ 0</strong>
                 <span id="installment-count">em 24x</span>
@@ -1151,10 +1151,14 @@
                 <span>Juros estimados ao mês</span>
                 <strong id="interest-rate">2,19%</strong>
               </div>
+              <div class="estimate-detail">
+                <span>Juros no prazo selecionado</span>
+                <strong id="total-interest">R$ 0</strong>
+              </div>
             </div>
             <a class="button button-dark" href="#como-funciona">Ver como funciona <span aria-hidden="true">→</span></a>
             <p class="disclaimer">
-              Taxas ilustrativas ao mês: 30% até R$ 5.000; 2,19% acima de R$ 5.000 até R$ 10.000; 5% acima de R$ 10.000. Valores e aprovação dependem de análise; consulte as condições e o CET antes de contratar.
+              A parcela cobre somente os juros mensais sobre o valor solicitado; o principal não está incluído nem é amortizado nesta simulação. Taxas ilustrativas ao mês: 30% até R$ 5.000; 2,19% acima de R$ 5.000 até R$ 10.000; 5% acima de R$ 10.000. Consulte as condições e o CET antes de contratar.
             </p>
           </section>
         </div>
@@ -1257,6 +1261,10 @@
             <div class="faq-answer"><p>Sim. O resultado exibido é ilustrativo. Uma eventual proposta depende de análise e pode ter condições diferentes; confira o custo efetivo total (CET) e todos os termos antes de contratar.</p></div>
           </details>
           <details class="faq-item">
+            <summary>A parcela inclui o valor solicitado?</summary>
+            <div class="faq-answer"><p>Não. A simulação mostra somente os juros mensais calculados sobre o valor solicitado. O principal não é amortizado nas parcelas exibidas; a forma de pagamento do principal deve ser definida nas condições da contratação.</p></div>
+          </details>
+          <details class="faq-item">
             <summary>Como escolher um prazo adequado?</summary>
             <div class="faq-answer"><p>Compare o valor das parcelas com seu orçamento mensal e considere o custo total do empréstimo. Escolha um compromisso que caiba no seu planejamento.</p></div>
           </details>
@@ -1332,6 +1340,7 @@
       const monthlyPayment = document.querySelector("#monthly-payment");
       const requestedAmount = document.querySelector("#requested-amount");
       const interestRate = document.querySelector("#interest-rate");
+      const totalInterest = document.querySelector("#total-interest");
       const installmentCount = document.querySelector("#installment-count");
       const currency = new Intl.NumberFormat("pt-BR", {
         style: "currency",
@@ -1362,15 +1371,15 @@
         const months = Number(termInput.value);
         const monthlyRate =
           principal <= 5000 ? 0.3 : principal <= 10000 ? 0.0219 : 0.05;
-        const payment =
-          (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
+        const monthlyInterest = principal * monthlyRate;
 
         amountValue.textContent = currency.format(principal);
         requestedAmount.textContent = currency.format(principal);
         interestRate.textContent = percent.format(monthlyRate);
+        totalInterest.textContent = monthlyCurrency.format(monthlyInterest * months);
         termValue.textContent = `${months} ${months === 1 ? "mês" : "meses"}`;
         installmentCount.textContent = `em ${months}x`;
-        monthlyPayment.textContent = monthlyCurrency.format(payment);
+        monthlyPayment.textContent = monthlyCurrency.format(monthlyInterest);
       }
 
       amountInput.addEventListener("input", updateSimulation);
